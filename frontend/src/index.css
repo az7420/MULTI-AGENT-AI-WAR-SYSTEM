@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #070b14;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0d1424; }
+::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #00d4ff55; }
+
+/* ─── Glass / Panel Styles ───────────────────────────────────────────── */
+.glass {
+  background: rgba(10, 16, 30, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 212, 255, 0.10);
+}
+.glass-bright {
+  background: rgba(15, 25, 45, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+}
+.panel-border-blue { border-color: rgba(59,130,246,0.25) !important; }
+.panel-border-red  { border-color: rgba(239,68,68,0.25)  !important; }
+
+/* ─── Glow effects ───────────────────────────────────────────────────── */
+.glow-cyan  { box-shadow: 0 0 16px rgba(0,212,255,0.35), 0 0 48px rgba(0,212,255,0.12); }
+.glow-blue  { box-shadow: 0 0 12px rgba(59,130,246,0.5); }
+.glow-red   { box-shadow: 0 0 12px rgba(239,68,68,0.5); }
+.glow-gold  { box-shadow: 0 0 12px rgba(245,158,11,0.5); }
+.glow-green { box-shadow: 0 0 12px rgba(34,197,94,0.4); }
+
+.text-glow-cyan  { text-shadow: 0 0 12px rgba(0,212,255,0.9); }
+.text-glow-white { text-shadow: 0 0 8px rgba(255,255,255,0.5); }
+
+/* ─── Agent pulse animations ─────────────────────────────────────────── */
+@keyframes blueAgentPulse {
+  0%,100% { box-shadow: 0 0 6px #3b82f6, 0 0 0 0 rgba(59,130,246,0.4); }
+  50%     { box-shadow: 0 0 16px #60a5fa, 0 0 8px rgba(96,165,250,0.3); }
+}
+@keyframes redAgentPulse {
+  0%,100% { box-shadow: 0 0 6px #ef4444, 0 0 0 0 rgba(239,68,68,0.4); }
+  50%     { box-shadow: 0 0 16px #f87171, 0 0 8px rgba(248,113,113,0.3); }
+}
+@keyframes leaderPulse {
+  0%,100% { box-shadow: 0 0 8px #f59e0b, 0 0 20px rgba(245,158,11,0.3); }
+  50%     { box-shadow: 0 0 20px #fbbf24, 0 0 40px rgba(251,191,36,0.2); }
+}
+
+.agent-blue   { animation: blueAgentPulse 2s ease-in-out infinite; }
+.agent-red    { animation: redAgentPulse  2s ease-in-out infinite; }
+.agent-leader { animation: leaderPulse    1.8s ease-in-out infinite; }
+
+/* ─── Cell / grid styles ─────────────────────────────────────────────── */
+.cell-obstacle  { background: #0c1422 !important; }
+.cell-objective {
+  background: rgba(245,158,11,0.12) !important;
+  border: 1px solid rgba(245,158,11,0.4) !important;
+}
+
+@keyframes objectivePulse {
+  0%,100% { opacity:0.7; transform: scale(1); }
+  50%     { opacity:1.0; transform: scale(1.15); }
+}
+.objective-star { animation: objectivePulse 2s ease-in-out infinite; }
+
+@keyframes dangerFlicker {
+  0%,100% { opacity:0.55; }
+  50%     { opacity:0.90; }
+}
+.cell-danger { animation: dangerFlicker 0.8s ease-in-out infinite; }
+
+/* ─── Scan-line ──────────────────────────────────────────────────────── */
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scan-container { position: relative; overflow: hidden; }
+.scan-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.2), transparent);
+  animation: scanLine 8s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ─── HUD flicker (title) ────────────────────────────────────────────── */
+@keyframes hudFlicker {
+  0%,98%  { opacity: 1; }
+  99%     { opacity: 0.7; }
+  100%    { opacity: 1; }
+}
+.hud-text { animation: hudFlicker 5s ease-in-out infinite; }
+
+/* ─── Progress / stat bars ───────────────────────────────────────────── */
+.stat-bar { height:5px; border-radius:3px; background:#111827; overflow:hidden; }
+.stat-bar-fill { height:100%; border-radius:3px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+/* ─── Q-value bars ───────────────────────────────────────────────────── */
+.q-fill { transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+/* ─── Panel slide-in ─────────────────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.panel-enter { animation: slideIn 0.25s ease-out; }
+
+/* ─── Animated counter ───────────────────────────────────────────────── */
+@keyframes countUp {
+  from { opacity:0.3; transform:translateY(4px); }
+  to   { opacity:1;   transform:translateY(0); }
+}
+.count-anim { animation: countUp 0.2s ease-out; }
+
+/* ─── Tooltip ────────────────────────────────────────────────────────── */
+.tooltip-wrap  { position:relative; }
+.tooltip-box   { visibility:hidden; opacity:0; transition:opacity 0.18s; position:absolute; z-index:100; pointer-events:none; bottom:110%; left:50%; transform:translateX(-50%); }
+.tooltip-wrap:hover .tooltip-box { visibility:visible; opacity:1; }
+
+/* ─── Mission result banner ──────────────────────────────────────────── */
+@keyframes resultBanner {
+  0%   { opacity:0; transform:scale(0.8); }
+  20%  { opacity:1; transform:scale(1.05); }
+  80%  { opacity:1; transform:scale(1); }
+  100% { opacity:0; transform:scale(0.95); }
+}
+.result-banner { animation: resultBanner 3.2s ease-in-out forwards; }
+
+/* ─── Formation lines (SVG) ──────────────────────────────────────────── */
+.formation-line { stroke-dasharray: 4 4; stroke-dashoffset: 0; animation: dashMove 1s linear infinite; }
+@keyframes dashMove { to { stroke-dashoffset: -8; } }
+
+/* ─── Neon button ────────────────────────────────────────────────────── */
+.btn-neon-green {
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.5);
+  color: #4ade80;
+  transition: all 0.2s;
+}
+.btn-neon-green:hover:not(:disabled) {
+  background: rgba(34,197,94,0.22);
+  box-shadow: 0 0 12px rgba(34,197,94,0.3);
+}
+.btn-neon-red {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.45);
+  color: #f87171;
+  transition: all 0.2s;
+}
+.btn-neon-red:hover:not(:disabled) {
+  background: rgba(239,68,68,0.22);
+  box-shadow: 0 0 12px rgba(239,68,68,0.3);
+}
+.btn-neon-yellow {
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.45);
+  color: #fbbf24;
+  transition: all 0.2s;
+}
+.btn-neon-yellow:hover:not(:disabled) {
+  background: rgba(245,158,11,0.22);
+  box-shadow: 0 0 12px rgba(245,158,11,0.3);
+}
+.btn-neon-cyan {
+  background: rgba(0,212,255,0.10);
+  border: 1px solid rgba(0,212,255,0.40);
+  color: #00d4ff;
+  transition: all 0.2s;
+}
+.btn-neon-cyan:hover:not(:disabled) {
+  background: rgba(0,212,255,0.20);
+  box-shadow: 0 0 14px rgba(0,212,255,0.35);
+}
+
+/* Range input ────────────────────────────────────────────────────────── */
+input[type=range] {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #1e3a5f;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #00d4ff;
+  cursor: pointer;
+  box-shadow: 0 0 6px #00d4ff88;
+  transition: box-shadow 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 10px #00d4ffbb;
+}
